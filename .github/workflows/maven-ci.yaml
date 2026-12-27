@@ -39,4 +39,11 @@ jobs:
           name: maven-springboot-artifact
           path: target/*.jar
           retention-days: 2
+      
+      - name: Upload test results
+        uses: actions/upload-artifact@v7
+        with:
+          name: surefire-reports
+          path: target/surefire-reports
+          retention-days: 2
           
