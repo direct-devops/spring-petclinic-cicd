@@ -57,7 +57,7 @@ jobs:
           file: Dockerfile
           push: true
           tags: |
-            ${{ env.docker_host }}/${{ github.repository }}:latest
-            ${{ env.docker_host }}/${{ github.repository }}:${{ github.actions.run-number }}
+            ${{ env.docker_host }}/${{ github.event.repository.name }}:latest
+            ${{ env.docker_host }}/${{ github.event.repository.name }}:${{ github.actions.run-number }}
       
           
