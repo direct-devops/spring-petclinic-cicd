@@ -24,6 +24,27 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Configure Maven settings
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>nexus-releases</id>
+                <username>${{ secrets.NEXUS_USERNAME }}</username>
+                <password>${{ secrets.NEXUS_PASSWORD }}</password>
+              </server>
+              <server>
+                <id>nexus-snapshots</id>
+                <username>${{ secrets.NEXUS_USERNAME }}</username>
+                <password>${{ secrets.NEXUS_PASSWORD }}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+
+
       - name: Build with Maven (skip tests)
         run: mvn clean install -DskipTests
       
@@ -32,6 +53,9 @@ jobs:
 
       - name: package with Maven
         run: mvn package -DskipTests
+
+      - name: package with Maven
+        run: mvn deploy -DskipTests
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
